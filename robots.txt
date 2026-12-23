@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kennedyss.dev.alfinega.com/sitemap.xml

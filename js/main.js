@@ -1,181 +1,57 @@
-const navSlide = () => {
-    const burger = document.querySelector('.burger');
-    const nav = document.querySelector('.nav-links');
-    const navLinks = document.querySelectorAll('.nav-links li');
+// Kennedy Secondary School: menu, videos, gallery and the WhatsApp enquiry forms. No libraries.
+(function () {
+  'use strict';
+  var WHATSAPP = '256701576101', EMAIL = 'kennedysecondaryschool97@gmail.com';
+  var burger = document.querySelector('.burger'), menu = document.querySelector('.menu');
+  function setMenu(open) { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.textContent = open ? 'Close' : 'Menu'; }
+  burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
 
-    if (burger) {
-        burger.addEventListener('click', () => {
-            // Toggle Nav
-            nav.classList.toggle('nav-active');
+  // YouTube loads only after a tap
+  document.querySelectorAll('.vid').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+      f.title = b.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      b.replaceWith(f); f.focus();
+    });
+  });
 
-            // Animate Links
-            navLinks.forEach((link, index) => {
-                if (link.style.animation) {
-                    link.style.animation = '';
-                } else {
-                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
-                }
-            });
+  var dlg = document.querySelector('dialog');
+  if (dlg) {
+    document.querySelectorAll('.gal button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = b.querySelector('img'), t = dlg.querySelector('img');
+        t.src = i.src; t.alt = i.alt; dlg.querySelector('p').textContent = b.querySelector('span').textContent; dlg.showModal();
+      });
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('button')) dlg.close(); });
+  }
 
-            // Burger Animation
-            burger.classList.toggle('toggle');
-        });
+  // Forms open WhatsApp (or email) with the details filled in. Nothing is stored on this site.
+  document.querySelectorAll('form[data-title]').forEach(function (form) {
+    function check(el) {
+      var v = el.value.trim(), msg = '';
+      if (el.required && !v) msg = el.dataset.need;
+      else if (v && el.type === 'tel' && v.replace(/\D/g, '').length < 9) msg = 'Enter a full phone number, for example 0701 234 567.';
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      document.getElementById(el.id + '-e').textContent = msg;
+      return !msg;
     }
-};
-
-// Initialize navigation
-navSlide();
-
-// Smooth Scrolling for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
-        });
+    var fields = [].slice.call(form.querySelectorAll('input,select,textarea'));
+    fields.forEach(function (el) { el.addEventListener('blur', function () { if (el.getAttribute('aria-invalid')) check(el); }); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = fields.filter(function (el) { return !check(el); });
+      if (bad.length) { bad[0].focus(); return; }
+      var lines = [form.dataset.title, ''];
+      fields.forEach(function (el) { if (el.value.trim()) lines.push(form.querySelector('label[for="' + el.id + '"]').firstChild.textContent.trim() + ': ' + el.value.trim()); });
+      var text = encodeURIComponent(lines.join('\n')), mail = e.submitter && e.submitter.value === 'email', st = form.querySelector('.status');
+      if (mail) location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(form.dataset.title) + '&body=' + text;
+      else window.open('https://wa.me/' + WHATSAPP + '?text=' + text, '_blank', 'noopener');
+      st.textContent = (mail ? 'Your email app should now be open' : 'WhatsApp should now be open') + ' with your details filled in. Press send there to reach the school. If nothing opened, call 0701 576 101.';
     });
-});
-
-// Form Submission Handling (Placeholder)
-const contactForm = document.querySelector('.contact-form');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        alert('Thank you for your message. We will get back to you soon!');
-        contactForm.reset();
-    });
-}
-
-// Stats Counter Animation (Simple version)
-const stats = document.querySelectorAll('.stat-item h3');
-const speed = 200;
-
-const animateStats = () => {
-    stats.forEach(counter => {
-        const updateCount = () => {
-            const target = +counter.innerText.replace('+', '');
-            const count = +counter.getAttribute('data-count') || 0;
-            const inc = target / speed;
-
-            if (count < target) {
-                const newCount = Math.ceil(count + inc);
-                counter.setAttribute('data-count', newCount);
-                counter.innerText = newCount + '+';
-                setTimeout(updateCount, 1);
-            } else {
-                counter.innerText = target + '+';
-            }
-        };
-        updateCount();
-    });
-};
-
-// Scroll Reveal Animation
-const reveal = () => {
-    const reveals = document.querySelectorAll('.reveal');
-    for (let i = 0; i < reveals.length; i++) {
-        const windowHeight = window.innerHeight;
-        const elementTop = reveals[i].getBoundingClientRect().top;
-        const elementVisible = 150;
-        if (elementTop < windowHeight - elementVisible) {
-            reveals[i].classList.add('active');
-        }
-    }
-};
-
-window.addEventListener('scroll', reveal);
-
-// Sticky Header
-const header = document.querySelector('header');
-window.addEventListener('scroll', () => {
-    header.classList.toggle('sticky', window.scrollY > 0);
-});
-
-// Back to Top Button
-const backToTop = document.createElement('div');
-backToTop.classList.add('back-to-top');
-backToTop.innerHTML = '<i class="fas fa-arrow-up"></i>';
-document.body.appendChild(backToTop);
-
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 500) {
-        backToTop.classList.add('show');
-    } else {
-        backToTop.classList.remove('show');
-    }
-});
-
-backToTop.addEventListener('click', () => {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-});
-
-// Initialize reveal on load
-reveal();
-
-// Gallery Filtering Logic
-const filterButtons = document.querySelectorAll('.filter-btn');
-const galleryItems = document.querySelectorAll('.gallery-item');
-
-if (filterButtons.length > 0) {
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            // Remove active class from all buttons
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            // Add active class to clicked button
-            button.classList.add('active');
-
-            const filterValue = button.getAttribute('data-filter');
-
-            galleryItems.forEach(item => {
-                if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                    item.style.display = 'block';
-                    setTimeout(() => {
-                        item.style.opacity = '1';
-                        item.style.transform = 'scale(1)';
-                    }, 10);
-                } else {
-                    item.style.opacity = '0';
-                    item.style.transform = 'scale(0.8)';
-                    setTimeout(() => {
-                        item.style.display = 'none';
-                    }, 300);
-                }
-            });
-        });
-    });
-}
-
-// Lightbox Logic
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-const lightboxCaption = document.getElementById('lightbox-caption');
-const lightboxClose = document.querySelector('.lightbox-close');
-
-if (galleryItems.length > 0 && lightbox) {
-    galleryItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const img = item.querySelector('img');
-            const caption = item.querySelector('.gallery-overlay span').innerText;
-            
-            lightboxImg.src = img.src;
-            lightboxCaption.innerText = caption;
-            lightbox.style.display = 'flex';
-            document.body.style.overflow = 'hidden'; // Prevent scrolling
-        });
-    });
-
-    lightboxClose.addEventListener('click', () => {
-        lightbox.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    });
-
-    lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) {
-            lightbox.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-    });
-}
+  });
+})();
