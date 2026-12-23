@@ -41,7 +41,8 @@
       return !msg;
     }
     var fields = [].slice.call(form.querySelectorAll('input,select,textarea'));
-    fields.forEach(function (el) { el.addEventListener('blur', function () { if (el.getAttribute('aria-invalid')) check(el); }); });
+    // Errors clear while typing, not on blur: clearing on blur moved the Send button away from the tap
+    fields.forEach(function (el) { el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(el); }); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = fields.filter(function (el) { return !check(el); });
