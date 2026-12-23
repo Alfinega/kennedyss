@@ -4,3 +4,4 @@
 - D-KSS-003: Forms go through WhatsApp or email because Vercel runs no PHP. This avoids Light High's broken form (R-LHS-013).
 - D-KSS-004: No invented facts. See FACTS.
 - D-KSS-005: Owner's rule: push straight to alffy, live every time.
+- D-KSS-006 (2026-12-23): Students in uniform lead the site, not the choir. The page sells a school first, and the old stage cut-out had cropped limbs and mixed lighting.

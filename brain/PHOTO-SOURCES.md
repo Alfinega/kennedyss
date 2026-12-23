@@ -10,3 +10,9 @@ All from the school's and choirs' own official pages. No student names in captio
 | choir-batujoze, choir-outdoors, choir-pearl-junior, choir-masajja-church | YouTube xszTZebelV4, 8UVCCeLguHw, 6or4y1aMsmw, eXX2ezhEht8 |
 | brand/badge | Channel picture, youtube.com/@Kennedy.Sec.School |
 Not used: Instagram, Facebook albums and TikTok videos need a login.
+## Added 2026-12-23 (C-KSS-003)
+| File | Source |
+|---|---|
+| brand/hero-students, brand/share-card | Cut out of the cover photo, facebook.com/KssEntebbe |
+| choir-ggangu-smiles, choir-ggangu-soloist | YouTube iNUIKrv8dzs, nISBWl_eOQ8 |
+Amendment: brand/hero-choir is no longer used.

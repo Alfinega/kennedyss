@@ -21,6 +21,8 @@ PH = {  # file: (width, height, caption, video)
  "choir-stage-lights": (1280, 720, "Stream of Life Choir performing Gwe Katonda", "bnGb0mIdSVM"),
  "choir-makindye-church": (1115, 370, "Stream of Life Choir singing at Makindye SDA Church", "TBcRHfaeo6w"),
  "choir-nzijukira": (1280, 626, "Stream of Life Choir in the Nzijukira video", "ATQn8N4Sc8c"),
+ "choir-ggangu-smiles": (1010, 336, "Stream of Life Choir performing Onvirideyo at Ggangu SDA Church", "iNUIKrv8dzs"),
+ "choir-ggangu-soloist": (1010, 336, "Stream of Life Choir performing Gwe Katonda at Ggangu SDA Church", "nISBWl_eOQ8"),
  "choir-one-voice-run": (1280, 580, "Stream of Life Choir at the One Voice 27 Run", "g5g-TuxUmZs"),
  "choir-navy-dresses": (850, 630, "Stream of Life Choir filming Nkwagale Onkoowe", "CrcuXAqLN64"),
  "choir-open-stage": (1280, 650, "Stream of Life Choir performing Onvirideyo", "bPM_Su9ZpYE"),
@@ -71,7 +73,7 @@ QA = [
  ("Is it a church school?", "Kennedy is a Seventh-day Adventist school. Worship and Christian character are part of school life."),
  ("How much are the fees?", "School fees are UGX 1,000,000 for boarders and UGX 460,000 for day students. New students also pay a UGX 100,000 admission fee, and there are costs for uniform and requirements. These are the figures the school published on 15 December 2026. Confirm them on 0701 576 101 before you pay."),
  ("How do I apply?", f'Fill in the <a href="admissions.html#apply">application form</a> and send it on WhatsApp, or call 0701 576 101. That number handles admissions only.')]
-V3 = [("-_ue8IiSrVU", "Lukusuuta, official video", "choir-nzijukira"), ("g5g-TuxUmZs", "Sikyereega at the One Voice 27 Run", "choir-one-voice-run"), ("bQKgTzR9yaA", "Oweweera by Shepherd&rsquo;s Flock", "flock-garden")]
+V3 = [("ATQn8N4Sc8c", "Nzijukira, official video", "choir-nzijukira"), ("g5g-TuxUmZs", "Sikyereega at the One Voice 27 Run", "choir-one-voice-run"), ("bQKgTzR9yaA", "Oweweera by Shepherd&rsquo;s Flock", "flock-garden")]
 
 P = {}
 P["index"] = ("Kennedy Secondary School Kawuku | O-Level and A-Level, Entebbe Road",
@@ -79,9 +81,8 @@ P["index"] = ("Kennedy Secondary School Kawuku | O-Level and A-Level, Entebbe Ro
 f'''<section class="hero dark"><div class="wrap"><div class="hero-t"><h1>Education is our priority</h1>
 <p class="lead">Kennedy is a mixed day and boarding Seventh-day Adventist school at Kawuku, off Entebbe Road. We teach Senior 1 to Senior 6, and we are home to the Stream of Life Choir.</p>
 <p class="open">Admissions are open for 2027</p><div class="acts"><a class="btn btn-y" href="admissions.html#apply">Apply for a place</a><a class="btn btn-o" href="{WAQ}" target="_blank" rel="noopener">WhatsApp admissions</a></div></div>
-<figure><img src="images/brand/hero-choir.webp" alt="Three members of the Stream of Life Choir performing, two in yellow dresses and one in a brown shirt" width="1150" height="786" fetchpriority="high" /></figure></div></section>
+<figure><img src="images/brand/hero-students.webp" alt="Seven Kennedy Secondary School students standing together in school uniform" width="1127" height="828" fetchpriority="high" /></figure></div></section>
 <section class="facts" aria-label="The school at a glance"><div class="wrap"><dl><div><dt>Classes</dt><dd>Senior 1 to 6</dd></div><div><dt>Places</dt><dd>Day and boarding</dd></div><div><dt>Exams</dt><dd>UCE and UACE</dd></div><div><dt>Where</dt><dd>Kawuku, Entebbe Road</dd></div></dl></div></section>
-<figure class="wide uni">{img("students-uniform", lazy=False)}</figure>
 <section class="sec"><div class="wrap two"><div><h2>Good teaching, faith and a stage to stand on</h2>
 <p class="lead">Our motto is on the school badge: Education is Our Priority. Lessons come first here, and they sit beside worship, sport and music.</p>
 <p>Head Teacher George Bamuleseyo leads the school and is patron of its choirs. About 1,000 students learn here, most of them boarders.</p>
@@ -90,7 +91,7 @@ f'''<section class="hero dark"><div class="wrap"><div class="hero-t"><h1>Educati
 <div class="pathgrid"><div class="path dark"><p class="lv">Senior 1 to 4</p><h3>O-Level</h3><p>The lower secondary curriculum: languages, mathematics, sciences, humanities and practical subjects, ending in the Uganda Certificate of Education.</p><div class="acts"><a class="btn btn-y" href="academics.html#olevel">See O-Level</a></div></div>
 <div class="path sun"><p class="lv">Senior 5 to 6</p><h3>A-Level</h3><p>Science or arts combinations with General Paper, ending in the Uganda Advanced Certificate of Education.</p><div class="acts"><a class="btn btn-g" href="academics.html#alevel">See A-Level</a></div></div></div></div></section>
 <section class="sun"><div class="wrap sec"><p class="award">The first school to win Artist of the Year</p><div class="two top" style="margin-top:36px"><p class="lead">At the 2024 HiPipo Music Awards, our Stream of Life Choir beat Uganda&rsquo;s professional musicians to Artist of the Year. Their song Lukusuuta was also Song of the Year.</p>
-<div><p>Students started the choir in 2006 so they could worship and grow as musicians. It now has around 85 singers.</p><div class="acts"><a class="btn btn-g" href="student-life.html#choirs">Meet our choirs</a></div></div></div></div>
+<div><p>Students started the choir in 2006 so they could worship and grow as musicians. It now has around 85 singers.</p><div class="acts"><a class="btn btn-g" href="https://www.youtube.com/watch?v=-_ue8IiSrVU" target="_blank" rel="noopener">Watch Lukusuuta</a><a class="btn btn-o" href="student-life.html#choirs">Meet our choirs</a></div></div></div></div>
 <figure class="wide">{img("choir-makindye-church")}</figure></section>
 <section class="sec mist"><div class="wrap two top"><div><h2>Fees you can plan for</h2><p class="lead">The school publishes its fees, so you know the cost before you visit.</p><div class="acts"><a class="btn btn-g" href="admissions.html#fees">See all fees</a></div></div>
 <table class="fees"><tbody><tr><th scope="row">Boarding fees</th><td>UGX 1,000,000</td></tr><tr><th scope="row">Day fees</th><td>UGX 460,000</td></tr><tr><th scope="row">Admission fee</th><td>UGX 100,000</td></tr></tbody></table></div></section>
@@ -206,7 +207,7 @@ for k, name in NAV:
 <meta property="og:type" content="website" /><meta property="og:site_name" content="{SCHOOL}" /><meta property="og:locale" content="en_UG" />
 <meta property="og:title" content="{title}" /><meta property="og:description" content="{de}" /><meta property="og:url" content="{url}" />
 <meta property="og:image" content="{BASE}/images/brand/share-card.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Kennedy Secondary School choir members beside the words Education is our priority" /><meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image:alt" content="Kennedy Secondary School students in uniform beside the words Education is our priority" /><meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="images/brand/badge-192.png" /><link rel="apple-touch-icon" href="images/brand/badge-192.png" />
 <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/style.css" />

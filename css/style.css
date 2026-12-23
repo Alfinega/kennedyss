@@ -41,7 +41,7 @@ form .btn-o:hover,.sun .btn-o:hover{background:var(--ink);color:#fff;border-colo
 .hero::before{content:"";position:absolute;inset:0;background:url(../images/photos/choir-makindye-church.webp) center 20%/cover;opacity:.3;-webkit-mask-image:linear-gradient(90deg,#000,transparent 72%);mask-image:linear-gradient(90deg,#000,transparent 72%)}
 .hero-t{padding-block:clamp(44px,6vw,84px);align-self:center}
 .hero h1{color:var(--yellow)}.hero .lead{margin-top:24px;max-width:33em}
-.hero figure{margin:0;align-self:end;position:relative}.hero figure img{width:min(118%,760px);max-width:none;margin-left:-4%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%);mask-image:linear-gradient(90deg,transparent,#000 3%)}
+.hero figure{margin:0;align-self:end;position:relative}.hero figure img{width:min(114%,740px);max-width:none;margin-left:-5%}
 /* facts */
 .facts{background:var(--yellow);color:var(--ink)}
 .facts dl{display:grid;grid-template-columns:repeat(4,1fr);margin:0}
@@ -113,8 +113,6 @@ body{padding-bottom:64px}
 @media(max-width:560px){.steps,.vids,form{grid-template-columns:1fr}.brand b{font-size:1.4rem}.brand small{font-size:.78rem}.nav .wrap{gap:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .open{display:inline-block;margin:26px 0 0;font-weight:700;color:#fff;border-bottom:3px solid var(--yellow);padding-bottom:3px}.open+.acts{margin-top:24px}
-.uni img{height:auto;max-height:560px;aspect-ratio:1548/454}
 .fees{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}.fees caption{text-align:left;font:800 1.85rem/1 "Sofia Cond",sans-serif;color:var(--ink);padding-bottom:16px}
 .fees th,.fees td{padding:15px 0;border-bottom:1px solid #c3d0c7;font-weight:500;text-align:left;color:var(--ink)}.fees td{text-align:right;font:800 1.75rem/1 "Sofia Cond",sans-serif;white-space:nowrap;padding-left:16px}
 .dark label{color:#fff}.dark .hint,.dark .status{color:#d8e6dc}.dark form .btn-g{background:var(--yellow);color:var(--ink)}.dark form .btn-g:hover{background:#fff}.dark .err{color:#ffc9c2}
-@media(max-width:800px){.uni img{aspect-ratio:16/9;object-position:center}}
